@@ -23,6 +23,8 @@ public class Game extends Canvas {
 		frame.add(this);
 		frame.pack();
 		frame.setVisible(true);
+		
+		Ball.setWorld(380,200);
 
 		Timer t = new Timer();
 		TimerTask tt = new TimerTask() {
@@ -51,7 +53,7 @@ public class Game extends Canvas {
 
 	public void paint(Graphics g) {
 		g.setColor(Color.BLUE);
-		g.fillRect(0, 0, 300, 300);
+		g.fillRect(0, 0, Ball.worldW, Ball.worldH);
 
 		g.setColor(Color.MAGENTA);
 		for (Ball b : balls) {

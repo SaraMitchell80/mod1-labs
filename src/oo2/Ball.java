@@ -3,7 +3,15 @@ package oo2;
 public class Ball {
 	public int x, y, w, h;
 	private int dirX, dirY;
-
+	public static int worldW;
+	public static int worldH;
+	
+	
+	public static void setWorld(int w, int h) {
+		worldW = w;
+		worldH = h;
+	}
+	
 	public Ball(int x, int y, int w, int h, int dirX, int dirY) {
 		this.x = x;
 		this.y = y;
@@ -29,12 +37,12 @@ public class Ball {
 			y = 0;
 			dirY = -dirY;
 		}
-		if (x > 300 - w) {
-			x = 300 - w;
+		if (x > Ball.worldW - w) {
+			x = Ball.worldW - w;
 			dirX = -dirX;
 		}
-		if (y > 300 - h) {
-			y = 300 - h;
+		if (y > Ball.worldH - h) {
+			y = Ball.worldH - h;
 			dirY = -dirY;
 		}
 	}
