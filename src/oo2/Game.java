@@ -11,12 +11,12 @@ public class Game extends Canvas {
 		new Game();
 	}
 
-	Ball[] balls = new Ball[3];
+	Shape[] balls = new Shape[3];
 
 	Game() {
-		balls[0] = new Ball(10, 20, 30, 30, 2, 3);
-		balls[1] = new Ball(50, 80, 40, 40, 3, 2);
-		balls[2] = new Ball(120, 40, 25, 25); // uses the 4-argument constructor (speed 1, 1)
+		balls[0] = new Shape(10, 20, 30, 30, 2, 3, ShapeType.Rectangle, Color.CYAN);
+		balls[1] = new Shape(50, 80, 40, 40, 3, 2, ShapeType.Oval, Color.MAGENTA);
+		balls[2] = new Shape(120, 40, 25, 25, 2, 2, ShapeType.RoundRectangle, Color.ORANGE);
 
 		JFrame frame = new JFrame();
 		this.setSize(400, 400);
@@ -24,7 +24,7 @@ public class Game extends Canvas {
 		frame.pack();
 		frame.setVisible(true);
 		
-		Ball.setWorld(380,200);
+		Shape.setWorld(380,200);
 
 		Timer t = new Timer();
 		TimerTask tt = new TimerTask() {
@@ -45,7 +45,7 @@ public class Game extends Canvas {
 	}
 
 	public void draw() {
-		for (Ball b : balls) {
+		for (Shape b : balls) {
 			b.move();
 		}
 		this.repaint();
@@ -53,11 +53,27 @@ public class Game extends Canvas {
 
 	public void paint(Graphics g) {
 		g.setColor(Color.BLUE);
-		g.fillRect(0, 0, Ball.worldW, Ball.worldH);
+		g.fillRect(0, 0, Shape.worldW, Shape.worldH);
 
-		g.setColor(Color.MAGENTA);
-		for (Ball b : balls) {
-			g.fillOval(b.x, b.y, b.w, b.h);
+		for (Shape b : balls) {
+			g.setColor(b.getColour());
+			switch (b.getShapeType()) {
+			case Rectangle:
+				g.fillRect(b.x, b.y, b.w, b.h);
+				break;
+			case ThreeDRectangle:
+				g.fill3DRect(b.x, b.y, b.w, b.h, true);
+				break;
+			case RoundRectangle:
+				g.fillRoundRect(b.x, b.y, b.w, b.h, 15, 15);
+				break;
+			case Oval:
+				g.fillOval(b.x, b.y, b.w, b.h);
+				break;
+			case Arc:
+				g.fillArc(b.x, b.y, b.w, b.h, 0, 180);
+				break;
+			}
 		}
 	}
 }
