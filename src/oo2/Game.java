@@ -11,12 +11,12 @@ public class Game extends Canvas {
 		new Game();
 	}
 
-	Shape[] balls = new Shape[3];
+	ArrayList<Shape> balls = new ArrayList<>();
 
 	Game() {
-		balls[0] = new Shape(10, 20, 30, 30, 2, 3, ShapeType.Rectangle, Color.CYAN);
-		balls[1] = new Shape(50, 80, 40, 40, 3, 2, ShapeType.Oval, Color.MAGENTA);
-		balls[2] = new Shape(120, 40, 25, 25, 2, 2, ShapeType.RoundRectangle, Color.ORANGE);
+		balls.add(new Shape(10, 20, 30, 30, 2, 3, ShapeType.Rectangle, Color.CYAN));
+		balls.add(new Shape(50, 80, 40, 40, 3, 2, ShapeType.Oval, Color.MAGENTA));
+		balls.add(new Shape(120, 40, 25, 25, 2, 2, ShapeType.RoundRectangle, Color.ORANGE));
 
 		JFrame frame = new JFrame();
 		this.setSize(400, 400);
