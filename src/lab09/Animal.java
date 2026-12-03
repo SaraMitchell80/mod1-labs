@@ -7,10 +7,10 @@ enum AnimalType {
 	 Reptil,
 	 Mammal,
 	 Bird,
-	 Invertebrate
+	Invertebrate
 }
 
-public abstract class Animal {
+public abstract class Animal implements Movable {
 	
 	AnimalType animalType;
 	private String name;
